@@ -601,7 +601,7 @@ let di=0;try{const last=+localStorage.getItem("ms_drop");di=isNaN(last)?Math.flo
 const dp=DROPS[di],r=document.getElementById("adRail");
 document.getElementById("adBadge").textContent="🔥 Nuevo drop · "+dp.n;
 document.getElementById("adCta").textContent="Ver colección "+dp.t+" →";
-r.innerHTML=dp.imgs.map((x,i)=>`<button class="drop-s" type="button" data-dropi="1"><img src="drop/${x}.jpg" alt="Drop ${dp.n} ${i+1}" ${i?'loading="lazy"':''}></button>`).join("");
+r.innerHTML=dp.imgs.map((x,i)=>`<button class="drop-s" type="button" data-dropi="1"><img src="drop/${x}.jpg?v=2" alt="Drop ${dp.n} ${i+1}" ${i?'loading="lazy"':''}></button>`).join("");
 document.getElementById("adDots").innerHTML=dp.imgs.map(()=>"<i></i>").join("");
 const ir=()=>{if(dp.f.marca){marca=dp.f.marca;filtro="todos"}else{marca="Todas";filtro=dp.f.cat}pintar();$("#catalogo").scrollIntoView({behavior:"smooth"})};
 document.getElementById("adCta").onclick=ir;r.addEventListener("click",e=>{if(e.target.closest(".drop-s"))ir()});
