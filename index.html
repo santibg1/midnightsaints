@@ -119,6 +119,29 @@ section{padding-block:clamp(40px,7vw,72px)}
 .ad-cta{display:flex;justify-content:center;margin-top:14px}
 #upWrap{min-width:0;max-width:100%;overflow:hidden}.drawer>div{min-width:0}#up{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}#up::-webkit-scrollbar{display:none}#up .card{flex:0 0 104px}#up .card h3,#up .card .brand{display:none!important}#up .card .ph{aspect-ratio:4/5}
 .buscar{margin:-8px 0 14px}.buscar input{width:100%;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:15px}.buscar input:focus{outline:2px solid var(--red);outline-offset:1px}
+.fb{position:relative;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,34px);background:radial-gradient(120% 140% at 100% 0%,rgba(214,32,38,.24),transparent 55%),var(--panel);display:grid;gap:18px;overflow:hidden}
+.fb-top{display:grid;gap:18px;align-items:center}@media(min-width:860px){.fb-top{grid-template-columns:1.1fr 1fr}}
+.fb h2 em{font-style:normal;color:var(--red)}.fb-top p{color:#c4c7ce;margin:10px 0 0;max-width:46ch}
+.fb-pasos{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.fb-pasos li{border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;color:#ddd;background:rgba(0,0,0,.25)}.fb-pasos b{color:var(--red);margin-right:4px}
+.fb-drop{display:grid;place-items:center;gap:8px;text-align:center;border:2px dashed rgba(255,255,255,.22);border-radius:16px;padding:28px 16px;cursor:pointer;transition:border-color .2s,background .2s;background:rgba(0,0,0,.2)}
+.fb-drop:hover,.fb-drop.on{border-color:var(--red);background:rgba(214,32,38,.1)}.fb-drop:focus-within{outline:2px solid var(--red);outline-offset:2px}
+.fb-ico{width:68px;height:68px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:30px;box-shadow:0 10px 30px rgba(214,32,38,.45);animation:pop 2.6s ease-in-out infinite}
+.fb-drop b{font-size:18px;color:#fff}.fb-drop small{color:var(--muted);font-size:12.5px}
+.fb-load{display:flex;gap:14px;align-items:center}.fb-load b{color:#fff;font-size:16px}.fb-sub{color:var(--muted);font-size:12.5px;margin:4px 0 0}
+.fb-scan{position:relative;width:86px;height:106px;border-radius:12px;overflow:hidden;flex:none;background:#141416}.fb-scan img{width:100%;height:100%;object-fit:cover}
+.fb-scan i{position:absolute;left:0;right:0;top:0;height:3px;background:#ff3b3b;box-shadow:0 0 14px 4px rgba(255,59,59,.7);animation:fbScan 1.3s ease-in-out infinite alternate}@keyframes fbScan{to{top:calc(100% - 3px)}}
+.fb-head{display:flex;gap:12px;align-items:center}.fb-mine{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.fb-t{font-family:var(--font-display);font-size:clamp(22px,4vw,30px);text-transform:uppercase;color:#fff;letter-spacing:.02em;line-height:1;display:block}
+.fb-x{margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:#fff;font-size:15px}
+.fb-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fb .fb-it{position:relative;display:grid;gap:5px;align-content:start;background:#101013;border:1px solid var(--line);border-radius:12px;padding:7px;text-align:left;color:inherit;cursor:pointer;transition:transform .2s,border-color .2s}
+.fb .fb-it:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.3)}.fb .fb-it.uno{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.fb-it img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:8px;background:#141416;display:block}
+.fb-it .n{font-size:12.5px;font-weight:600;line-height:1.2;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fb-it .p{font-family:var(--font-mono);font-size:12.5px;color:#fff}.fb-it .tl{font-size:11px;color:var(--muted)}
+.fb-it .bd{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}.fb-it .bd.ok{background:#1f9d55}
+.fb-acts{display:flex;flex-wrap:wrap;gap:8px}.fb-acts .btn{padding:11px 16px;font-size:12.5px}
+@media(max-width:420px){.fb-acts .btn{flex:1 1 100%;justify-content:center}}
 .fotoAcc{margin-top:8px;border:0;border-radius:999px;padding:8px 13px;background:#d62026;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer}.fotoAcc.g{background:transparent;border:1px solid rgba(255,255,255,.35)}.buscar{position:relative}.buscar input{padding-right:58px!important}.fotoQ{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:38px;border-radius:8px;border:1px solid var(--line);background:#1b1b1e;color:#fff;font-size:18px;display:grid;place-items:center;cursor:pointer}.fotoQ:hover{border-color:#fff}.fotoBar{display:flex;align-items:center;gap:10px;margin:-6px 0 14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px;line-height:1.3}.fotoBar[hidden]{display:none}.fotoBar img{width:44px;height:44px;object-fit:cover;border-radius:6px;flex:none}.fotoBar span{flex:1;min-width:0}.fotoBar button{flex:none;border:1px solid var(--line);background:transparent;color:#fff;border-radius:8px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}
 .linkbtn{background:none;border:0;padding:0;color:#e9e9ec;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:13px;cursor:pointer;justify-self:start}
 .sheet-meta{display:flex;flex-wrap:wrap;gap:6px}.sheet-meta span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:#cfd2d8}
@@ -286,7 +309,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <header><div class="wrap">
   <a class="brand" href="#inicio"><img src="img/logo.png" alt="Logo Midnight Saints"><span>MIDNIGHT SAINTS</span></a>
-  <nav aria-label="Secciones"><a href="#regalos">Regalos</a><a href="#drop">Drop</a><a href="#categorias">Categorías</a><a href="#nuevo">Nuevo</a><a href="#catalogo">Catálogo</a><a href="#encargos">Encargos</a><a href="#faq">FAQ</a><a href="#como-comprar">Cómo comprar</a></nav>
+  <nav aria-label="Secciones"><a href="#regalos">Regalos</a><a href="#drop">Drop</a><a href="#fotoBusca">📷 Foto</a><a href="#categorias">Categorías</a><a href="#nuevo">Nuevo</a><a href="#catalogo">Catálogo</a><a href="#encargos">Encargos</a><a href="#faq">FAQ</a><a href="#como-comprar">Cómo comprar</a></nav>
   <button class="cart-btn" id="cartBtn" type="button" aria-label="Ver mi pedido">Mi pedido <b id="cartCount">0</b></button>
 </div></header>
 
@@ -315,6 +338,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div class="rail" id="xmasRail"></div>
     <p class="xmas-note">¿No sabes la talla de a quién le vas a regalar? Escríbeme y te ayudo a escoger.</p>
   </div></section>
+
+  <section id="fotoBusca" style="padding-bottom:0"><div class="wrap"><div class="fb">
+    <div class="fb-top" id="fbTop">
+      <div><p class="eyebrow">Nuevo · Búsqueda por foto</p><h2>¿Viste algo que te gustó? <em>Tómale foto.</em></h2>
+        <p>Te digo si lo tengo y cuánto vale. Si no lo tengo, te lo traigo de Nueva York.</p>
+        <ul class="fb-pasos"><li><b>1</b>Foto o captura</li><li><b>2</b>Te muestro lo que tengo</li><li><b>3</b>¿No está? Encargo</li></ul></div>
+      <label class="fb-drop" id="fbDrop"><span class="fb-ico" aria-hidden="true">📷</span><b>Tomar o subir foto</b><small>Tenis, camisetas, gorras… también sirve una captura.<br>Tu foto no se sube a internet.</small><input id="fbIn" type="file" accept="image/*" class="sr" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></label>
+    </div>
+    <div id="fbRes" hidden aria-live="polite"></div>
+  </div></div></section>
 
   <section id="categorias"><div class="wrap">
     <div class="head"><h2>Explora por categoría</h2></div>
@@ -652,19 +685,32 @@ const _cos=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s};
 const _cargar=src=>new Promise(ok=>{const im=new Image();im.decoding="async";im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=src});
 async function _rasgosDe(p,red){const k=p.id+(red?"+":"");if(_feat.has(k))return _feat.get(k);if(red){const cs=_fotosIA(p).map(f=>_desdeCat(f.split("?")[0])).filter(Boolean);if(cs.length){_feat.set(k,cs);return cs}}const im=await _cargar(_fotoBase(p));let r=null;try{if(im){r=_rasgos(im);if(red)r.e=_emb(red,im)}}catch(_){r=null}r=r?[r]:null;_feat.set(k,r);return r}
 const _fotosIA=p=>fotos(p).filter(z=>!/^pres2?\//.test(z)).map(mini);
-async function buscarPorFoto(file){const bar=$("#fotoBar"),txt=$("#fotoBarTxt");bar.hidden=false;_fotoFile=file;const url=URL.createObjectURL(file);$("#fotoBarImg").src=url;txt.textContent="Buscando lo más parecido a tu foto…";
- const im=await _cargar(url);if(!im){txt.textContent="No pude leer esa foto. Prueba con otra o con una captura.";return}txt.textContent=_ia?"Reconociendo la prenda…":"Reconociendo la prenda… (la primera vez tarda unos segundos)";const red=await _iaCargar();const yo=_rasgos(im);if(red)try{yo.e=_mejorRecorte(red,im);yo.grupo=_grupo(yo)}catch(_){}
- const ps=PRODUCTS.filter(p=>!p.agotado);const sc=new Map();for(let i=0;i<ps.length;i+=8){const lote=await Promise.all(ps.slice(i,i+8).map(p=>_rasgosDe(p,red)));lote.forEach((rs,j)=>{if(rs)sc.set(ps[i+j].id,Math.max(...rs.map(r=>yo.e&&r.e?.78*_cos(yo.e,r.e)+.22*_inter(yo.col,r.col):_parecido(yo,r)))*_grupoPeso(yo,ps[i+j]))})}
- FOTO=sc;q="";$("#q").value="";const _gN={calzado:"tenis",gorras:"gorra",ropa:"ropa"};const top=[...sc.entries()].filter(([id])=>{const z=PRODUCTS.find(x=>x.id===id);return z&&!z.agotado}).sort((x,y)=>y[1]-x[1]);const P1=top[0]&&PRODUCTS.find(x=>x.id===top[0][0]);
- const fuerte=P1&&red&&top[0][1]>=.78&&(!top[1]||top[0][1]-top[1][1]>=.08);const _e=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
- txt.innerHTML=fuerte?`<b style="color:#fff">✅ ¡La tenemos!</b> ${_e(P1.name)} · <b style="color:#fff">${_e(fmt(P1.price))}</b><br><button type="button" class="fotoAcc" data-fver="${_e(P1.id)}">Verla</button> <button type="button" class="fotoAcc g" data-fenc>¿No es? Pídela</button>`
-  :`<b style="color:#fff">¿Es alguna de estas?</b>`+(yo.grupo?" (parece "+_gN[yo.grupo]+")":"")+`<br>Van de la más parecida a la menos. `+(filtro==="todos"&&!yo.grupo?"Tip: toca antes Tenis, Camisetas o Gorras. ":"")+`<br><button type="button" class="fotoAcc" data-fenc>¿No está? Pídela por encargo con tu foto</button>`;
- pintar();irLista()}
+async function _fotoAnaliza(file,msg){const url=URL.createObjectURL(file);const im=await _cargar(url);if(!im)return{url,err:1};
+ msg(_ia?"Reconociendo la prenda…":"Reconociendo la prenda… la primera vez tarda unos segundos");const red=await _iaCargar();const yo=_rasgos(im);if(red)try{yo.e=_mejorRecorte(red,im);yo.grupo=_grupo(yo)}catch(_){}
+ msg("Buscando en la tienda…");const ps=PRODUCTS.filter(p=>!p.agotado);const sc=new Map();for(let i=0;i<ps.length;i+=8){const lote=await Promise.all(ps.slice(i,i+8).map(p=>_rasgosDe(p,red)));lote.forEach((rs,j)=>{if(rs)sc.set(ps[i+j].id,Math.max(...rs.map(r=>yo.e&&r.e?.78*_cos(yo.e,r.e)+.22*_inter(yo.col,r.col):_parecido(yo,r)))*_grupoPeso(yo,ps[i+j]))})}
+ return{url,yo,sc,red}}
+const _e=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let _fotoRes=null,_fotoN=0;
+async function buscarPorFoto(file){const n=++_fotoN;_fotoFile=file;const R=$("#fbRes");$("#fbTop").hidden=true;R.hidden=false;const url0=URL.createObjectURL(file);
+ R.innerHTML=`<div class="fb-load"><div class="fb-scan"><img src="${url0}" alt="Tu foto"><i></i></div><div><b id="fbMsg">Mirando tu foto…</b><p class="fb-sub">Todo pasa en tu celular: la foto no se sube a internet.</p></div></div>`;
+ $("#fotoBusca").scrollIntoView({behavior:"smooth",block:"start"});
+ const r=await _fotoAnaliza(file,t=>{const m=$("#fbMsg");if(m&&n===_fotoN)m.textContent=t});if(n!==_fotoN)return;
+ if(r.err){R.innerHTML=`<div class="fb-head"><b class="fb-t">No pude leer esa foto</b><button type="button" class="fb-x" data-fbx aria-label="Cerrar">✕</button></div><p class="fb-sub">Prueba con otra foto o con una captura de pantalla.</p><div class="fb-acts"><button type="button" class="btn red" data-fbotra>📷 Otra foto</button></div>`;return}
+ _fotoRes=r;const top=[...r.sc.entries()].sort((x,y)=>y[1]-x[1]).map(([id,v])=>({p:PRODUCTS.find(x=>x.id===id),v})).filter(x=>x.p&&!x.p.agotado);
+ const fuerte=top[0]&&r.red&&top[0].v>=.78&&(!top[1]||top[0].v-top[1].v>=.08);const gN={calzado:"tenis",gorras:"una gorra",ropa:"ropa"};
+ const it=(x,i)=>{const f=fotos(x.p)[0];return `<button type="button" class="card fb-it${i===0?" uno":""}" data-id="${_e(x.p.id)}">${i===0?`<span class="bd${fuerte?" ok":""}">${fuerte?"¡La tenemos!":"Más parecido"}</span>`:""}<img src="${_e(f?mini(f):"")}" alt="" loading="lazy"><span class="n">${_e(x.p.name)}</span><span class="p">${x.p.price?_e(fmt(x.p.price).replace(" COP","")):"Precio por DM"}</span><span class="tl">${x.p.sizes&&x.p.sizes.length?"Talla "+_e(x.p.sizes.join(", ")):""}</span></button>`};
+ R.innerHTML=`<div class="fb-head"><img class="fb-mine" src="${r.url}" alt="Tu foto"><div><b class="fb-t">${fuerte?"✅ ¡La tenemos!":"Esto es lo más parecido"}</b><p class="fb-sub">${fuerte?"Tócala para ver tallas y pedirla.":(r.yo.grupo?"Parece "+gN[r.yo.grupo]+". ":"")+"Toca una para verla."}</p></div><button type="button" class="fb-x" data-fbx aria-label="Cerrar">✕</button></div>
+ <div class="fb-row">${top.slice(0,3).map(it).join("")}</div>
+ <div class="fb-acts"><button type="button" class="btn red" data-fenc>¿No está? Pídelo por encargo con tu foto</button><button type="button" class="btn ghost" data-fbmas>Ver más parecidos</button><button type="button" class="btn ghost" data-fbotra>📷 Otra foto</button></div>`}
+function _fotoCerrar(){_fotoN++;$("#fbRes").hidden=true;$("#fbRes").innerHTML="";$("#fbTop").hidden=false}
+function _verParecidos(){if(!_fotoRes)return;FOTO=_fotoRes.sc;q="";$("#q").value="";$("#fotoBar").hidden=false;$("#fotoBarImg").src=_fotoRes.url;$("#fotoBarTxt").innerHTML="<b style=\"color:#fff\">Parecidos a tu foto</b><br>Van del más parecido al menos.";pintar();irLista()}
 let _fotoFile=null;
-$("#fotoBar").addEventListener("click",e=>{const v=e.target.closest("[data-fver]");if(v){abrir(v.dataset.fver);return}
+document.addEventListener("click",e=>{if(e.target.closest("[data-fbx]")){_fotoCerrar();return}if(e.target.closest("[data-fbotra]")){$("#fbIn").click();return}if(e.target.closest("[data-fbmas]")){_verParecidos();return}const v=e.target.closest("[data-fver]");if(v){abrir(v.dataset.fver);return}
  if(e.target.closest("[data-fenc]")){const inp=document.getElementById("encFoto");if(_fotoFile)try{const dt=new DataTransfer();dt.items.add(_fotoFile);inp.files=dt.files;inp.dispatchEvent(new Event("change",{bubbles:true}))}catch(_){}
   const qq=document.getElementById("encQue");if(qq&&!qq.value)qq.value="La prenda de mi foto";const en=document.getElementById("encargos");if(en)en.scrollIntoView({behavior:"smooth"})}});
-document.querySelector(".fotoQ").addEventListener("pointerdown",()=>{_iaCargar()},{once:true});$("#fotoQ").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(f)buscarPorFoto(f)});
+document.querySelector(".fotoQ").addEventListener("pointerdown",()=>{_iaCargar()},{once:true});{const d=$("#fbDrop"),fi=$("#fbIn");d.addEventListener("pointerdown",()=>{_iaCargar()},{once:true});fi.addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(f)buscarPorFoto(f)});
+ ["dragenter","dragover"].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add("on")}));["dragleave","drop"].forEach(t=>d.addEventListener(t,()=>d.classList.remove("on")));d.addEventListener("drop",e=>{e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files[0];if(f&&/^image\//.test(f.type)){_iaCargar();buscarPorFoto(f)}})}
+$("#fotoQ").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(f)buscarPorFoto(f)});
 $("#fotoQuitar").addEventListener("click",()=>{FOTO=null;$("#fotoBar").hidden=true;pintar()});
 
 $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")cerrarSheet()});
