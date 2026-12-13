@@ -119,14 +119,37 @@ section{padding-block:clamp(40px,7vw,72px)}
 .ad-cta{display:flex;justify-content:center;margin-top:14px}
 #upWrap{min-width:0;max-width:100%;overflow:hidden}.drawer>div{min-width:0}#up{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}#up::-webkit-scrollbar{display:none}#up .card{flex:0 0 104px}#up .card h3,#up .card .brand{display:none!important}#up .card .ph{aspect-ratio:4/5}
 .buscar{margin:-8px 0 14px}.buscar input{width:100%;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:15px}.buscar input:focus{outline:2px solid var(--red);outline-offset:1px}
-.fb{position:relative;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,34px);background:radial-gradient(120% 140% at 100% 0%,rgba(214,32,38,.24),transparent 55%),var(--panel);display:grid;gap:18px;overflow:hidden}
-.fb-top{display:grid;gap:18px;align-items:center}@media(min-width:860px){.fb-top{grid-template-columns:1.1fr 1fr}}
+
+@media(min-width:860px){}
 .fb h2 em{font-style:normal;color:var(--red)}.fb-top p{color:#c4c7ce;margin:10px 0 0;max-width:46ch}
-.fb-pasos{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.fb-pasos li{border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;color:#ddd;background:rgba(0,0,0,.25)}.fb-pasos b{color:var(--red);margin-right:4px}
-.fb-drop{display:grid;place-items:center;gap:8px;text-align:center;border:2px dashed rgba(255,255,255,.22);border-radius:16px;padding:28px 16px;cursor:pointer;transition:border-color .2s,background .2s;background:rgba(0,0,0,.2)}
-.fb-drop:hover,.fb-drop.on{border-color:var(--red);background:rgba(214,32,38,.1)}.fb-drop:focus-within{outline:2px solid var(--red);outline-offset:2px}
-.fb-ico{width:68px;height:68px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:30px;box-shadow:0 10px 30px rgba(214,32,38,.45);animation:pop 2.6s ease-in-out infinite}
-.fb-drop b{font-size:18px;color:#fff}.fb-drop small{color:var(--muted);font-size:12.5px}
+
+
+.fb-drop:focus-within{outline:2px solid var(--red);outline-offset:2px}
+
+
+#fotoBusca{position:relative;z-index:3;margin-top:-34px;padding-top:0;padding-bottom:0}
+.fb{position:relative;border-radius:22px;padding:clamp(20px,4.5vw,34px);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 45%),radial-gradient(90% 120% at 100% 0%,rgba(214,32,38,.22),transparent 60%),#121216;border:1px solid rgba(255,255,255,.09);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);display:grid;gap:16px;overflow:hidden;max-width:760px;margin:0 auto}
+.fb-top{display:grid;gap:12px;text-align:center;justify-items:center}
+.fb-top h2{font-size:clamp(26px,6.4vw,40px);line-height:1;margin:0}
+.fb-kick{display:inline-flex;align-items:center;gap:8px;margin:0;padding:5px 12px;border-radius:999px;background:rgba(214,32,38,.12);border:1px solid rgba(214,32,38,.35);color:#ff8a8e;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.fb-dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(214,32,38,.7);animation:fbPulse 1.8s infinite}
+@keyframes fbPulse{70%{box-shadow:0 0 0 8px rgba(214,32,38,0)}100%{box-shadow:0 0 0 0 rgba(214,32,38,0)}}
+.fb-drop{position:relative;width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 8px 8px 18px;border-radius:999px;cursor:pointer;background:#0b0b0e;border:1px solid transparent;background-image:linear-gradient(#0b0b0e,#0b0b0e),linear-gradient(110deg,rgba(255,255,255,.14),rgba(214,32,38,.9),rgba(255,255,255,.14),rgba(214,32,38,.9));background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 100%;animation:fbBorde 6s linear infinite;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 30px rgba(214,32,38,.18)}
+@keyframes fbBorde{to{background-position:0 0,300% 0}}
+.fb-drop:hover,.fb-drop.on{transform:translateY(-2px);box-shadow:0 14px 38px rgba(214,32,38,.35)}
+.fb-drop:active{transform:scale(.985)}
+.fb-lupa{color:var(--muted);display:grid;place-items:center;flex:none}
+.fb-ph{display:grid;gap:1px;min-width:0;flex:1}
+.fb-ph b{color:#fff;font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-ph small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-ico{flex:none;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ff4a50,var(--red) 55%,#9e1217);display:grid;place-items:center;box-shadow:0 6px 18px rgba(214,32,38,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.fb-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:2px 0 0}
+.fb-tags span{font-size:12px;color:#cfd1d6;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.fb-priv{margin:0;color:var(--muted);font-size:12px;max-width:none}
+.fb-tags{max-width:none}
+.fb-top .fb-tags,.fb-top .fb-priv{max-width:none!important;width:100%}
+.fb-acts .btn.ghost{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);color:#fff}
+.fb-acts .btn.ghost:hover{background:rgba(255,255,255,.09)}
 .fb-load{display:flex;gap:14px;align-items:center}.fb-load b{color:#fff;font-size:16px}.fb-sub{color:var(--muted);font-size:12.5px;margin:4px 0 0}
 .fb-scan{position:relative;width:86px;height:106px;border-radius:12px;overflow:hidden;flex:none;background:#141416}.fb-scan img{width:100%;height:100%;object-fit:cover}
 .fb-scan i{position:absolute;left:0;right:0;top:0;height:3px;background:#ff3b3b;box-shadow:0 0 14px 4px rgba(255,59,59,.7);animation:fbScan 1.3s ease-in-out infinite alternate}@keyframes fbScan{to{top:calc(100% - 3px)}}
@@ -327,6 +350,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
   </div>
 
+  <section id="fotoBusca"><div class="wrap"><div class="fb">
+    <div class="fb-top" id="fbTop">
+      <p class="fb-kick"><span class="fb-dot"></span>Nuevo · Busca con una foto</p>
+      <h2>¿Viste algo que te gustó? <em>Tómale foto.</em></h2>
+      <label class="fb-drop" id="fbDrop"><span class="fb-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="fb-ph"><b>Sube una foto o captura</b><small>Te digo si lo tengo y cuánto vale</small></span><span class="fb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></span><input id="fbIn" type="file" accept="image/*" class="sr" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></label>
+      <p class="fb-tags"><span>👟 Tenis</span><span>👕 Camisetas</span><span>🧢 Gorras</span><span>📱 Capturas de Instagram</span></p>
+      <p class="fb-priv">🔒 Tu foto no sale de tu celular. ¿No lo tengo? Te lo traigo de Nueva York.</p>
+    </div>
+    <div id="fbRes" hidden aria-live="polite"></div>
+  </div></div></section>
+
   <section id="drop" style="padding-bottom:0"><div class="wrap">
     <span class="ad-badge" id="adBadge"></span><div class="ad"><div class="drop-rail" id="adRail"></div></div><div class="ad-dots" id="adDots"></div>
     <div class="ad-cta"><button class="btn red" type="button" id="adCta"></button></div>
@@ -338,16 +372,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div class="rail" id="xmasRail"></div>
     <p class="xmas-note">¿No sabes la talla de a quién le vas a regalar? Escríbeme y te ayudo a escoger.</p>
   </div></section>
-
-  <section id="fotoBusca" style="padding-bottom:0"><div class="wrap"><div class="fb">
-    <div class="fb-top" id="fbTop">
-      <div><p class="eyebrow">Nuevo · Búsqueda por foto</p><h2>¿Viste algo que te gustó? <em>Tómale foto.</em></h2>
-        <p>Te digo si lo tengo y cuánto vale. Si no lo tengo, te lo traigo de Nueva York.</p>
-        <ul class="fb-pasos"><li><b>1</b>Foto o captura</li><li><b>2</b>Te muestro lo que tengo</li><li><b>3</b>¿No está? Encargo</li></ul></div>
-      <label class="fb-drop" id="fbDrop"><span class="fb-ico" aria-hidden="true">📷</span><b>Tomar o subir foto</b><small>Tenis, camisetas, gorras… también sirve una captura.<br>Tu foto no se sube a internet.</small><input id="fbIn" type="file" accept="image/*" class="sr" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></label>
-    </div>
-    <div id="fbRes" hidden aria-live="polite"></div>
-  </div></div></section>
 
   <section id="categorias"><div class="wrap">
     <div class="head"><h2>Explora por categoría</h2></div>
