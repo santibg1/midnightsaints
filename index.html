@@ -531,7 +531,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </aside>
 <div class="toast" id="toast" hidden></div>
 
-<script type="application/json" id="ms-agot">[]</script>
+<script type="application/json" id="ms-agot">["air-max-dn8-pink-gaze", "air-max-dn8-sequoia"]</script>
 <script>
 /* ---------- DEMO: ilustraciones de producto dibujadas en SVG (sin fotos) ---------- */
 function art(tipo,c1,c2,c3){
@@ -634,8 +634,9 @@ function abrir(id){
   const rel=[];comp.forEach(c=>{const m=pool.filter(p=>p.cat===c&&!rel.includes(p));const pick=m.find(p=>p.brand===actual.brand)||m[Math.floor(Math.random()*m.length)];if(pick&&rel.length<4)rel.push(pick)});
   pool.forEach(p=>{if(rel.length<4&&!rel.includes(p))rel.push(p)});
   $("#rel").innerHTML=rel.map(card).join("");$("#relWrap").hidden=!rel.length;
-  try{history[(history.state&&history.state.ms)?"replaceState":"pushState"]({ms:"sheet"},"","#p="+encodeURIComponent(actual.id))}catch(e){}
-  $("#sheet").hidden=false; $("#sheetClose").scrollIntoView&&$("#sheet .box").scrollTo(0,0); $("#sheetClose").focus();
+  if($("#sheet").hidden)_yF=scrollY;
+  if(!_marco)try{history[(history.state&&history.state.ms)?"replaceState":"pushState"]({ms:"sheet"},"","#p="+encodeURIComponent(actual.id))}catch(e){}
+  $("#sheet").hidden=false; $("#sheetClose").scrollIntoView&&$("#sheet .box").scrollTo(0,0); $("#sheetClose").focus({preventScroll:true});
 }
 function marcarFoto(i){fotoI=i;const n=actual?actual.imgs.length:1;$("#fotoCount").textContent=`${i+1} / ${n}`;
   [...$("#thumbs").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));}
@@ -674,7 +675,9 @@ $("#track").addEventListener("scroll",()=>{const tr=$("#track");const i=Math.rou
 $("#prevFoto").onclick=()=>irFoto(fotoI-1);$("#nextFoto").onclick=()=>irFoto(fotoI+1);
 document.addEventListener("keydown",e=>{if($("#sheet").hidden||!actual)return;if(e.key==="ArrowRight")irFoto(fotoI+1);if(e.key==="ArrowLeft")irFoto(fotoI-1)});
 document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IMG"||!im.src||im.src.startsWith("data:"))return;const n=+(im.dataset.re||0);if(n>=2){im.style.opacity=".15";return}im.dataset.re=n+1;const u=im.src.split("#")[0];setTimeout(()=>{im.src=u+(u.includes("?")?"&":"?")+"r="+Date.now()},1200*(n+1))},true);
-const ocultarSheet=()=>{$("#sheet").hidden=true;try{$("#track").querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load()});$("#track").innerHTML="";$("#thumbs").innerHTML=""}catch(e){}};
+let _yF=0;const _marco=(()=>{try{return window.top!==window.self}catch(e){return true}})();
+const volverA=y=>{const f=()=>{if(Math.abs(scrollY-y)>2)window.scrollTo({top:y,behavior:"instant"})};f();requestAnimationFrame(f);const t=[60,180,400].map(m=>setTimeout(f,m)),c=()=>t.forEach(clearTimeout);["touchstart","wheel","keydown"].forEach(v=>addEventListener(v,c,{once:true,passive:true}))};
+const ocultarSheet=()=>{const ab=!$("#sheet").hidden;$("#sheet").hidden=true;if(ab&&!/^#(?!p=)./.test(location.hash))volverA(_yF);try{$("#track").querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load()});$("#track").innerHTML="";$("#thumbs").innerHTML=""}catch(e){}};
 const atras=()=>{if(history.state&&history.state.ms){try{history.back();return true}catch(e){}}return false};
 const cerrarSheet=()=>{if($("#sheet").hidden)return;if(!atras())ocultarSheet()};
 const cerrarDrawer=()=>{if($("#drawer").hidden)return;if(!(history.state&&history.state.ms==="drawer"&&atras()))$("#drawer").hidden=true};
@@ -751,7 +754,7 @@ $("#fotoQuitar").addEventListener("click",()=>{FOTO=null;$("#fotoBar").hidden=tr
 
 $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")cerrarSheet()});
 $("#addBtn").onclick=()=>{if(actual.agotado){aviso(actual.cerrado?"Esta prenda no está disponible":"Este producto está agotado");return}if(!talla){aviso("Elige tu talla primero");return}carrito.push({id:actual.id,talla});guardar();pintarCarrito();cerrarSheet();aviso("Agregado a tu pedido")};
-$("#cartBtn").onclick=()=>{$("#drawer").hidden=false;try{if(!(history.state&&history.state.ms))history.pushState({ms:"drawer"},"")}catch(e){}$("#drawerClose").focus()};
+$("#cartBtn").onclick=()=>{$("#drawer").hidden=false;try{if(!_marco&&!(history.state&&history.state.ms))history.pushState({ms:"drawer"},"")}catch(e){}$("#drawerClose").focus({preventScroll:true})};
 $("#drawerClose").onclick=cerrarDrawer;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#guia").hidden=true;if(!$("#sheet").hidden)cerrarSheet();else cerrarDrawer()}});
 $("#sendBtn").addEventListener("click",()=>{const t=$("#orderText");if(!t.value)return;
