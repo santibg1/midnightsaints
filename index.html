@@ -111,6 +111,7 @@ section{padding-block:clamp(40px,7vw,72px)}
 .card.off .ph img{opacity:.45;filter:grayscale(1)}
 .card.off .ph{position:relative}
 .card.off .ph::after{content:"AGOTADO";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:rgba(10,10,12,.82);color:#fff;text-align:center;padding:9px 4px;font:400 23px/1 var(--font-display);letter-spacing:.08em;pointer-events:none;z-index:2}
+.card.off.cer .ph::after{content:"NO DISPONIBLE";font-size:20px;letter-spacing:.05em}
 .demo{display:inline-flex;align-items:center;gap:8px;background:#f2f3f5;color:#111;border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;width:fit-content}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .btn.wa{background:#25d366;color:#08130c;border-color:#25d366;font-weight:700}
@@ -260,7 +261,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .sizes button{min-width:46px;border:1px solid var(--line);background:var(--ink);border-radius:6px;padding:9px 10px;font-weight:600}
 .sizes button[aria-pressed="true"]{background:#f2f3f5;color:#111}
 .close{justify-self:end;border:1px solid var(--line);background:var(--ink);border-radius:999px;width:36px;height:36px}
-@media (max-width:640px){.sheet .box{grid-template-columns:1fr}.sheet .box .track img{max-height:420px;min-height:0;aspect-ratio:4/5}}
+@media (max-width:640px){.sheet .box{grid-template-columns:1fr}.sheet .box .track img{max-height:none;min-height:0;aspect-ratio:4/5}}
 .drawer{position:fixed;top:0;right:0;bottom:0;z-index:45;width:min(420px,100%);background:var(--panel);border-left:1px solid var(--line);display:grid;grid-template-rows:auto 1fr auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) 18px;gap:14px}
 .line-item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding-block:10px;border-bottom:1px solid var(--line)}
 .line-item img{width:56px;height:70px;object-fit:cover;border-radius:4px}
@@ -574,9 +575,9 @@ const MINI=new Set(["nk/brooklyn_pant-0.jpg","nk/bungee_gris-0.jpg","nk/club_hoo
 function card(p){
   const precio=p.price?`<span class="price">${fmt(p.price)}</span>${p.antes?` <s class="dm">${fmt(p.antes)}</s>`:""}${p.ref?`<span class="ref">${(p.refTxt||"Nike Colombia").replace(" (en oferta)","")}: <s>${fmt(p.ref).replace(" COP","")}</s></span>`:""}${p.price>=250000&&!p.agotado?`<span class="envg">🚚 Envío gratis</span>`:""}`:`<span class="dm">Precio por DM</span>`;
   const dto=(p.tag&&p.tag.includes("%")&&!p.agotado)?`<span class="tag red dto">${p.tag.split(" ")[0]}</span>`:"";
-  const etiqueta=dto+(p.agotado?`<span class="tag">Agotado</span>`:p.ultima?`<span class="tag hot">${dto?"Última unidad":`Última unidad · ${String(p.sizes[0]).split("·").pop().trim()}`}</span>`:(p.tag&&!dto?`<span class="tag red">${p.tag}</span>`:""));
+  const etiqueta=dto+(p.agotado?`<span class="tag">${p.cerrado?"No disponible":"Agotado"}</span>`:p.ultima?`<span class="tag hot">${dto?"Última unidad":`Última unidad · ${String(p.sizes[0]).split("·").pop().trim()}`}</span>`:(p.tag&&!dto?`<span class="tag red">${p.tag}</span>`:""));
   const _cam=(p.camino&&p.camino.length&&!p.agotado)?`<span class="tag camino">✈️ ${p.camino.length>=p.sizes.length?"En camino":(p.camino.length>1?p.camino.length+" tallas en camino":"Talla "+String(p.camino[0]).split("·")[0].trim()+" en camino")}</span>`:"";
-  return `<button class="card${p.agotado?" off":""}" type="button" data-id="${p.id}"><div class="ph">${fotos(p).length>1?`<div class="strip">${fotos(p).map((f,i)=>i?`<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="${mini(f)}" alt="${p.name}" decoding="async" draggable="false">`:`<img src="${mini(f)}" alt="${p.name}" loading="lazy" decoding="async" draggable="false">`).join("")}</div><div class="dots">${fotos(p).map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:`<img src="${mini(p.imgs[0])}" alt="${p.name}" loading="lazy" decoding="async">`}<span class="fav" role="button" tabindex="0" data-fav="${p.id}" aria-label="Guardar en favoritos" aria-pressed="${FAVS.includes(p.id)}">${FAVS.includes(p.id)?"♥":"♡"}</span></div>
+  return `<button class="card${p.agotado?" off":""}${p.cerrado?" cer":""}" type="button" data-id="${p.id}"><div class="ph">${fotos(p).length>1?`<div class="strip">${fotos(p).map((f,i)=>i?`<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="${mini(f)}" alt="${p.name}" decoding="async" draggable="false">`:`<img src="${mini(f)}" alt="${p.name}" loading="lazy" decoding="async" draggable="false">`).join("")}</div><div class="dots">${fotos(p).map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:`<img src="${mini(p.imgs[0])}" alt="${p.name}" loading="lazy" decoding="async">`}<span class="fav" role="button" tabindex="0" data-fav="${p.id}" aria-label="Guardar en favoritos" aria-pressed="${FAVS.includes(p.id)}">${FAVS.includes(p.id)?"♥":"♡"}</span></div>
   ${(etiqueta||_cam)?`<div class="chips">${etiqueta}${_cam}</div>`:""}<span class="brandname">${p.brand}</span><h3>${p.name}</h3><div class="meta">${precio}</div></button>`;
 }
 const ioPre=null;const carga=im=>{if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute("data-src")}};
@@ -625,8 +626,8 @@ function abrir(id){
   $("#sheetDesc").textContent=actual.desc;
   {const cb=$("#caminoBox"),cm=(actual.camino||[]).filter(()=>!actual.agotado);cb.hidden=!cm.length;cb.textContent=cm.length?`✈️ En camino a Colombia: ${cm.length>=actual.sizes.length?(actual.sizes.length>1?"todas las tallas ya están compradas en Nueva York y vienen":"ya está comprada en Nueva York y viene"):(cm.length>1?"las tallas ":"la talla ")+cm.map(z=>String(z).split("·")[0].trim()).join(" y ")+(cm.length>1?" ya están compradas en Nueva York y vienen":" ya está comprada en Nueva York y viene")} en la caja. Apártala por WhatsApp o DM.`:""}
   $("#ultima").hidden=!actual.ultima;$("#ultima").textContent=actual.ultima?`🔥 Última unidad: solo queda talla ${actual.sizes[0]}.`:"";
-  if(actual.cerrado){$("#ultima").hidden=false;$("#ultima").textContent="🚫 Agotado. Esta prenda ya no está disponible."}
-  $("#addBtn").textContent=actual.agotado?"Agotado":"Agregar al pedido";{const sp=$("#sbarP");if(sp)sp.innerHTML=actual.price?`<b>${fmt(actual.price).replace(" COP","")}</b><small>${actual.price>=250000?"Envío gratis":"COP"}</small>`:"Precio por DM";$("#sbarBtn").textContent=actual.agotado?"🔔 Avísame":"Agregar al pedido";}$("#buyWa").textContent=actual.agotado?"🔔 Avísame si vuelve":"Comprar ya por WhatsApp 💬";$("#buyWa").style.display=actual.cerrado?"none":"";if(actual.cerrado)$("#sbarBtn").textContent="Agotado";
+  if(actual.cerrado){$("#ultima").hidden=false;$("#ultima").textContent="🚫 Esta prenda no está disponible."}
+  $("#addBtn").textContent=actual.agotado?"Agotado":"Agregar al pedido";{const sp=$("#sbarP");if(sp)sp.innerHTML=actual.price?`<b>${fmt(actual.price).replace(" COP","")}</b><small>${actual.price>=250000?"Envío gratis":"COP"}</small>`:"Precio por DM";$("#sbarBtn").textContent=actual.agotado?"🔔 Avísame":"Agregar al pedido";}$("#buyWa").textContent=actual.agotado?"🔔 Avísame si vuelve":"Comprar ya por WhatsApp 💬";$("#buyWa").style.display=actual.cerrado?"none":"";if(actual.cerrado)$("#sbarBtn").textContent=$("#addBtn").textContent="No disponible";
   $("#sizes").innerHTML=actual.sizes.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===talla}">${s}${(actual.camino||[]).includes(s)?`<span class="avion" title="En camino">✈️</span>`:""}</button>`).join("");
   const comp={camisetas:["pantalones","shorts","gorras","calzado"],"manga-larga":["pantalones","gorras","calzado"],jerseys:["shorts","gorras","calzado"],pantalones:["camisetas","buzos","calzado"],buzos:["pantalones","gorras","calzado"],shorts:["camisetas","jerseys","gorras"],gorras:["camisetas","buzos","calzado"],calzado:["pantalones","shorts","camisetas","gorras"],conjuntos:["calzado","gorras"]}[actual.cat]||["calzado","gorras"];
   const pool=PRODUCTS.filter(p=>p.id!==actual.id&&!p.agotado&&comp.includes(p.cat));
@@ -749,7 +750,7 @@ $("#fotoQ").addEventListener("change",e=>{const f=e.target.files&&e.target.files
 $("#fotoQuitar").addEventListener("click",()=>{FOTO=null;$("#fotoBar").hidden=true;pintar()});
 
 $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")cerrarSheet()});
-$("#addBtn").onclick=()=>{if(actual.agotado){aviso("Este producto está agotado");return}if(!talla){aviso("Elige tu talla primero");return}carrito.push({id:actual.id,talla});guardar();pintarCarrito();cerrarSheet();aviso("Agregado a tu pedido")};
+$("#addBtn").onclick=()=>{if(actual.agotado){aviso(actual.cerrado?"Esta prenda no está disponible":"Este producto está agotado");return}if(!talla){aviso("Elige tu talla primero");return}carrito.push({id:actual.id,talla});guardar();pintarCarrito();cerrarSheet();aviso("Agregado a tu pedido")};
 $("#cartBtn").onclick=()=>{$("#drawer").hidden=false;try{if(!(history.state&&history.state.ms))history.pushState({ms:"drawer"},"")}catch(e){}$("#drawerClose").focus()};
 $("#drawerClose").onclick=cerrarDrawer;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#guia").hidden=true;if(!$("#sheet").hidden)cerrarSheet();else cerrarDrawer()}});
@@ -832,6 +833,6 @@ pintarExtras();pintarVistos();
 
 {const sb=document.getElementById("sbar"),ab=document.getElementById("addBtn"),bx=document.querySelector("#sheet .box");
  if(sb&&ab&&bx&&"IntersectionObserver" in window){new IntersectionObserver(es=>{es.forEach(e=>{sb.hidden=e.isIntersecting||innerWidth>720})},{root:bx,threshold:0.1}).observe(ab);}
- document.getElementById("sbarBtn").addEventListener("click",()=>{if(actual&&actual.cerrado){aviso("Esta prenda está agotada");return}if(actual&&actual.agotado){document.getElementById("buyWa").click();return}if(!talla){document.getElementById("sizes").scrollIntoView({behavior:"smooth",block:"center"});aviso("Elige tu talla primero");return}ab.click()});}
+ document.getElementById("sbarBtn").addEventListener("click",()=>{if(actual&&actual.cerrado){aviso("Esta prenda no está disponible");return}if(actual&&actual.agotado){document.getElementById("buyWa").click();return}if(!talla){document.getElementById("sizes").scrollIntoView({behavior:"smooth",block:"center"});aviso("Elige tu talla primero");return}ab.click()});}
 </script>
 </body></html>
