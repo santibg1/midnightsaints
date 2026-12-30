@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Tenis y ropa 100% originales comprados en Nueva York. Envíos a toda Colombia."><link rel="icon" href="img/favicon.png"><link rel="canonical" href="https://santibg1.github.io/midnightsaints/"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0d"><meta property="og:type" content="website"><meta property="og:site_name" content="Midnight Saints"><meta property="og:title" content="Midnight Saints · Ropa original de Nueva York"><meta property="og:description" content="Nike, Jordan, adidas y Coach comprados en tienda oficial en Nueva York. Envíos a toda Colombia."><meta property="og:image" content="https://santibg1.github.io/midnightsaints/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://santibg1.github.io/midnightsaints/"><meta property="og:locale" content="es_CO"><meta name="twitter:card" content="summary_large_image"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}.card{min-width:0;max-width:100%}.card .chips{max-width:100%;flex-wrap:wrap}.card .chips .tag{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card h3{overflow-wrap:anywhere}
 .enc-tile .ph>div{width:100%;min-width:0}.enc-tile .ph .encs{display:block;font-style:normal;color:var(--muted);font-size:13px;line-height:1.35;white-space:normal;position:static}.enc-tile .ph em{position:static}@media (max-width:720px){footer{padding-bottom:110px!important}.enc-tile .ph strong{font-size:22px}}@media (max-width:420px){.route .rt-x{display:none}.route{white-space:nowrap}}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "Midnight Saints", "url": "https://santibg1.github.io/midnightsaints/", "logo": "https://santibg1.github.io/midnightsaints/img/logo.png", "image": "https://santibg1.github.io/midnightsaints/img/og.jpg", "description": "Tenis y ropa 100% originales comprados en Nueva York. Envíos a toda Colombia.", "areaServed": "CO", "currenciesAccepted": "COP", "paymentAccepted": "Nequi, transferencia bancaria", "sameAs": ["https://www.instagram.com/midnightsaints1/", "https://www.tiktok.com/@midnight.saints4"]}</script>
-</head><body><title>Midnight Saints Tienda</title>
+<style>@media (min-width:901px){header nav{gap:clamp(8px,1.15vw,18px)!important}header nav a{white-space:nowrap;letter-spacing:.04em!important;font-size:12px!important}.brand,header .brand *{white-space:nowrap}header button{white-space:nowrap}}@media (min-width:901px) and (max-width:1180px){header nav a[href="#faq"],header nav a[href="#regalos"],header nav a[href="#drop"]{display:none}}</style></head><body><title>Midnight Saints Tienda</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -352,7 +352,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <header><div class="wrap">
   <a class="brand" href="#inicio"><img src="img/logo.png" alt="Logo Midnight Saints"><span>MIDNIGHT SAINTS</span></a>
-  <nav aria-label="Secciones"><a href="#regalos">Regalos</a><a href="#drop">Drop</a><a href="#fotoBusca">📷 Foto</a><a href="#categorias">Categorías</a><a href="#nuevo">Nuevo</a><a href="#catalogo">Catálogo</a><a href="#encargos">Encargos</a><a href="#faq">FAQ</a><a href="#como-comprar">Cómo comprar</a></nav>
+  <nav aria-label="Secciones"><a href="#regalos">Regalos</a><a href="#drop">Drop</a><a href="#fotoBusca">📷 Foto</a><a href="#categorias">Categorías</a><a href="#mujer">Mujer</a><a href="#nuevo">Nuevo</a><a href="#catalogo">Catálogo</a><a href="#encargos">Encargos</a><a href="#faq">FAQ</a><a href="#como-comprar">Cómo comprar</a></nav>
   <button class="cart-btn" id="cartBtn" type="button" aria-label="Ver mi pedido">Mi pedido <b id="cartCount">0</b></button>
 </div></header>
 
@@ -411,6 +411,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <section id="categorias"><div class="wrap">
     <div class="head"><h2>Explora por categoría</h2></div>
     <div class="cats" id="cats"></div>
+  </div></section>
+
+  <section id="mujer" style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>Para mujer</h2><button class="btn ghost" type="button" id="mujerTodo">Ver todo lo de mujer →</button></div>
+    <div class="rail" id="railM"></div>
   </div></section>
 
   <section id="nuevo" style="padding-top:0"><div class="wrap">
@@ -621,7 +626,7 @@ function activarStrips(){document.querySelectorAll(".ph .strip").forEach(st=>{if
   st.closest(".card").addEventListener("click",e=>{if(Math.abs(e.clientX-x0)>8&&x0){e.stopPropagation();e.preventDefault()}x0=0},true);});}
 
 const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -40px 0px"}):null;
-function revelar(){document.querySelectorAll("#grid .card, #cats .cat, #rail .card, .trust>div, section .head h2").forEach((el,i)=>{if(el.classList.contains("reveal"))return;el.classList.add("reveal");el.style.transitionDelay=(i%4)*70+"ms";if(io)io.observe(el);else el.classList.add("in")})}
+function revelar(){document.querySelectorAll("#grid .card, #cats .cat, #rail .card, #railM .card, .trust>div, section .head h2").forEach((el,i)=>{if(el.classList.contains("reveal"))return;el.classList.add("reveal");el.style.transitionDelay=(i%4)*70+"ms";if(io)io.observe(el);else el.classList.add("in")})}
 const _nrm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const _stem=t=>{if(t.length>4)t=t.replace(/(es|s)$/,"");if(t.length>4)t=t.replace(/[oa]$/,"");return t};
 const _SIN={calzado:"tenis zapatos zapatillas sneakers calzado",camisetas:"camisetas camisas polo tshirt",
@@ -631,6 +636,7 @@ const _HAY={};const _hay=p=>_HAY[p.id]||(_HAY[p.id]=" "+_nrm(p.name+" "+p.brand+
 let _lim=12,_lk="";const NUEVOS=["air-force-1-07-blanco","jordan-wof-philadelphia-blanco","camiseta-max90-charles-barkley","camiseta-nike-nyc-negra","manga-larga-jordan-flight-verde","camiseta-nike-reflectiva-negra","short-nike-standard-issue-crudo","air-max-95-big-bubble-og", "air-max-95-big-bubble-sail", "air-vapormax-plus-negro", "air-force-3-nigo", "air-monarch-iv-gris", "windrunner-negra", "windrunner-azul", "tech-fleece-negro", "tech-fleece-gris-antracita", "jordan-brooklyn-negro-rojo", "jordan-brooklyn-rojo", "jordan-flight-fleece-cafe", "jordan-brooklyn-cafe-capota-roja", "jordan-brooklyn-estampado", "windrunner-sudadera-negra", "windrunner-sudadera-negra-roja", "solo-swoosh-sudadera-verde", "camiseta-24-7-morada", "camiseta-built-for-the-moment", "camiseta-tour-de-nike", "camiseta-kobe-mambacurial", "nike-club-knit-negro", "jordan-flight-essentials-gris-lavado"];
 function pintar(){
   $("#cats").innerHTML=CATS.map(c=>`<button class="cat" type="button" data-cat="${c.id}"><img src="${c.img}" alt="${c.name}" loading="lazy"><span>${c.name} →</span></button>`).join("");
+  $("#railM").innerHTML=PRODUCTS.filter(p=>p.cat==="mujer"&&!p.agotado).slice(0,12).map(card).join("");
   $("#rail").innerHTML=NUEVOS.map(i=>PRODUCTS.find(p=>p.id===i)).filter(p=>p&&!p.agotado).slice(0,12).map(card).join("");
   const chips=[{id:"todos",name:"Todo"}].concat(PRODUCTS.some(p=>enCol(p).length)?[{id:"colombia",name:"🇨🇴 Ya en Colombia"}]:[],PRODUCTS.some(p=>p.camino&&p.camino.length&&!p.agotado)?[{id:"camino",name:"✈️ En camino a Colombia"}]:[],[{id:"combo",name:"🎁 Combo camisetas"}],CATS);
   $("#chips").innerHTML=chips.map(c=>`<button class="chip" type="button" data-f="${c.id}" aria-pressed="${c.id===filtro}">${c.name}</button>`).join("");
@@ -855,6 +861,7 @@ const auto=()=>{clearInterval(t);if(!matchMedia("(prefers-reduced-motion:reduce)
 r.addEventListener("pointerdown",()=>clearInterval(t));r.addEventListener("touchend",()=>setTimeout(auto,4000));auto();}
 pintar();
 
+$("#mujerTodo").onclick=()=>{filtro="mujer";pintar();irLista()};
 /* NAVIDAD 2026 */
 {const R=[{t:"Hasta $150.000",f:p=>p.price<=150000&&p.cat!=="conjuntos"},{t:"$150.000 a $250.000",f:p=>p.price>150000&&p.price<=250000},{t:"$250.000 a $400.000",f:p=>p.price>250000&&p.price<=400000},{t:"Tenis 👟",f:p=>p.cat==="calzado"},{t:"Conjuntos",f:p=>p.cat==="conjuntos"},{t:"Para mujer",m:1,f:p=>p.cat==="mujer"}];
  let xi=0;const tabs=document.getElementById("xmasTabs"),rail=document.getElementById("xmasRail");
